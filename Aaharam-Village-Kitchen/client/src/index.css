@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', sans-serif;
+    --font-serif: 'Lora', serif;
+
+    /* Earthy, warm village theme */
+    --background: 40 33% 96%; /* Warm Beige */
+    --foreground: 24 20% 15%; /* Deep Brown */
+    
+    --card: 40 33% 98%;
+    --card-foreground: 24 20% 15%;
+    
+    --popover: 40 33% 98%;
+    --popover-foreground: 24 20% 15%;
+    
+    --primary: 142 45% 28%; /* Leafy Traditional Green */
+    --primary-foreground: 40 33% 98%;
+    
+    --secondary: 32 98% 54%; /* Saffron/Ochre Accent */
+    --secondary-foreground: 24 20% 15%;
+    
+    --muted: 40 20% 90%;
+    --muted-foreground: 24 10% 45%;
+    
+    --accent: 32 98% 54%;
+    --accent-foreground: 24 20% 15%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 33% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 142 45% 28%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Rich, dark forest theme for dark mode */
+    --background: 142 30% 10%;
+    --foreground: 40 33% 90%;
+    
+    --card: 142 30% 12%;
+    --card-foreground: 40 33% 90%;
+    
+    --popover: 142 30% 12%;
+    --popover-foreground: 40 33% 90%;
+    
+    --primary: 142 40% 45%; 
+    --primary-foreground: 142 30% 10%;
+    
+    --secondary: 32 80% 45%;
+    --secondary-foreground: 142 30% 10%;
+    
+    --muted: 142 20% 20%;
+    --muted-foreground: 40 20% 70%;
+    
+    --accent: 32 80% 45%;
+    --accent-foreground: 142 30% 10%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 33% 90%;
+
+    --border: 142 20% 20%;
+    --input: 142 20% 20%;
+    --ring: 142 40% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+html {
+  scroll-behavior: smooth;
+}
